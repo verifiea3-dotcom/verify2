@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تشخيص البوت</title>
+<style>
+  body{font-family:system-ui,sans-serif;background:#0b0d12;color:#e7e9ee;padding:20px;margin:0}
+  button{padding:14px 24px;font-size:16px;border:0;border-radius:10px;background:#2f6df6;color:#fff;cursor:pointer}
+  pre{white-space:pre-wrap;margin-top:20px;background:#141823;padding:16px;border-radius:12px;
+      font-size:12px;max-height:70vh;overflow:auto;border:1px solid #232a3a}
+</style>
+</head>
+<body>
+<h3>تشخيص البوت</h3>
+<p style="color:#8b93a7;font-size:14px">اضغط الزر. لازم ترسل /start للبوت أول (VerifyFast2026Bot).</p>
+<button id="b">جيب Chat ID</button>
+<pre id="out">...</pre>
+<script>
+const T = "9234331681:AAHCRCNixekLn_tVsF0b80TPs_sV1X2u4Us";
+const out = document.getElementById("out");
+document.getElementById("b").onclick = async () => {
+  out.innerText = "جارٍ الاتصال...";
+  try {
+    const r = await fetch(`https://api.telegram.org/bot${T}/getUpdates`);
+    const j = await r.json();
+    out.innerText = JSON.stringify(j, null, 2);
+    const m = JSON.stringify(j).match(/"id":\s*(\d+)/);
+    if (m) out.innerText += "\n\n>>> CHAT_ID = " + m[1];
+  } catch(e) {
+    out.innerText = "ERR: " + e.message;
+  }
+};
+</script>
+</body>
+</html>
